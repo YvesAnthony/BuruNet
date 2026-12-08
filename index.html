@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2B1A0C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BuruNet">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>BuruNet</title>
+<style>
+/* ====== COULEURS : change-les ici ====== */
+:root{--black:#0B0B0B;--gold:#F2A900;--brand:#D6A860;--goldtext:#B97F00;--navy:#163A5F;--cream:#FAF6F0;--ink:#1E2A38;--mute:#5B6773;--sky:#D4EFFC;--shadow:0 8px 24px rgba(22,58,95,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Work Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.hand{font-family:Caveat,"Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:var(--goldtext);font-size:1.25rem}
+
+/* Début : noir et or */
+header{background:var(--black);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 0 14px}
+body.home header{padding-bottom:52px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand-s{font-family:Lora,Georgia,serif;color:var(--brand);font-weight:700;font-size:1.4rem;text-decoration:none;padding:8px 0}
+body.home .brand-s{visibility:hidden}
+.tools{display:flex;align-items:center;gap:14px;font-size:.95rem}
+.lg button{background:none;border:0;color:#fff;opacity:.7;font-size:.95rem;font-weight:600;font-family:inherit;cursor:pointer;padding:8px 6px}
+.lg button.on{opacity:1;color:var(--gold);text-decoration:underline}
+.favb{color:#fff;text-decoration:none;font-weight:600;padding:8px 0}
+.favb b{background:var(--gold);color:var(--black);border-radius:99px;padding:1px 8px;font-size:.8rem}
+#hero:not(:empty){margin-top:26px}
+#hero h1{font-family:Lora,Georgia,serif;font-size:clamp(3rem,13vw,5rem);color:var(--brand);line-height:1;letter-spacing:-1px}
+#hero p{margin-top:14px;max-width:36ch;font-size:1.1rem;opacity:.92}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;background:var(--gold);color:var(--black);font-weight:700;text-decoration:none;border:2px solid var(--gold);font-size:1rem;cursor:pointer;font-family:inherit}
+.btn.line{background:transparent;color:#fff;border-color:#fff}
+.btn.wa{background:#74D69B;border-color:#74D69B;color:#0B2A18}
+.btn.off{background:#CFC8BA;border-color:#CFC8BA;color:#555;pointer-events:none}
+.btn.fav{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn.fav.on{color:#c0392b;border-color:#c0392b}
+
+/* Milieu : crème, bleu marine, cartes blanches */
+.section{padding:36px 0 20px}
+h2.title{font-family:Lora,Georgia,serif;font-size:2rem;color:var(--navy);margin-top:2px}
+.lead{margin-top:6px;max-width:52ch}
+.search{margin:22px 0 4px;max-width:520px;display:flex;gap:10px;align-items:center}
+.search input{flex:1;min-width:0;width:auto;padding:13px 16px;border:2px solid #E6DCCB;border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);font-family:inherit}
+.search input:focus{border-color:var(--navy);outline:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+h3.cat{font-family:Lora,Georgia,serif;color:var(--navy);font-size:1.3rem;margin:28px 0 0}
+h3.cat:first-child{margin-top:20px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+.card{position:relative;background:#fff;border-radius:22px;padding:10px 10px 12px;box-shadow:var(--shadow);text-align:center}
+.cl{display:block;text-decoration:none}
+.ph{aspect-ratio:1/1;width:100%;border-radius:18px;background:var(--sky);color:var(--navy);display:grid;place-items:center;font-family:Lora,Georgia,serif;font-size:2.2rem;font-weight:700;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .hand{display:block;margin-top:8px;padding:0 2px;font-size:1rem;line-height:1.1}
+.card h3{font-family:Lora,Georgia,serif;color:var(--navy);font-size:1rem;line-height:1.2;margin:4px 2px 0}
+.card p{margin:3px 2px 0;font-size:.82rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fv{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.fv.on{color:#c0392b}
+.empty{padding:28px 0;color:var(--mute)}
+.vw{display:flex;background:#fff;border:2px solid #E6DCCB;border-radius:12px;overflow:hidden;flex:0 0 auto}
+.vw button{border:0;background:none;padding:0 12px;min-height:44px;font-size:1.1rem;color:var(--mute);cursor:pointer;font-family:inherit}
+.vw button.on{background:var(--navy);color:#fff}
+body.lst .grid{grid-template-columns:1fr;gap:12px}
+body.lst .card .cl{display:flex;align-items:center;gap:14px;text-align:left}
+body.lst .card .ph{width:84px;flex:0 0 84px}
+body.lst .card .ct{flex:1;min-width:0;padding-right:44px}
+body.lst .card .hand{margin-top:0}
+body.lst .card .fv{top:50%;transform:translateY(-50%)}
+.join{margin:38px 0 56px;padding:26px;background:var(--sky);border-radius:20px;max-width:600px}
+.join h2,.page h2{font-family:Lora,Georgia,serif;color:var(--navy);font-size:1.5rem;margin-bottom:6px}
+.back{display:inline-block;color:var(--navy);font-weight:600;text-decoration:none;padding:12px 4px;min-height:44px}
+.back:hover{text-decoration:underline}
+.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:14px 0 2px}
+.crumbs span{color:var(--mute)}
+.page{padding-bottom:56px;max-width:720px}
+.page .box{background:#fff;padding:14px;box-shadow:var(--shadow)}
+.page .ph{aspect-ratio:16/9;font-size:4rem}
+.page .hand{display:block;margin-top:18px}
+.page p.desc{margin-top:8px}
+.page h3{margin:34px 0 0;font-family:Lora,Georgia,serif;color:var(--navy);font-size:1.3rem}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+/* Fin : noir et or */
+footer{background:var(--black);color:#fff;padding:44px 0 calc(40px + env(safe-area-inset-bottom))}
+footer .brand{font-family:Lora,Georgia,serif;font-size:2.2rem;color:var(--brand);font-weight:700}
+footer p{margin-top:8px;opacity:.85;max-width:36ch}
+footer a.btn{margin-top:20px}
+.fjoin{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:20px}
+.frow{display:flex;flex-wrap:wrap;gap:12px}
+footer .fjoin .btn{margin-top:0}
+.btn.lbl{cursor:default;user-select:none}
+.btn.blk{background:#000;color:#fff;border-color:#fff}
+/* Publicités + admin + bandeau */
+.ads{padding-top:20px}
+.adrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:14px;padding-bottom:10px}
+.adrow>*{flex:0 0 auto;scroll-snap-align:start}
+.adrow a{display:block;text-decoration:none}
+.adrow figure{display:flex;flex-direction:column;margin:0}
+.adrow figcaption{width:0;min-width:100%;margin-top:8px;font-family:Lora,Georgia,serif;font-weight:600;color:var(--navy);font-size:1rem;line-height:1.3}
+.adrow img{height:300px;width:auto;max-width:85vw;border-radius:12px;display:block;box-shadow:var(--shadow)}
+.af{display:grid;gap:12px;max-width:420px;margin-top:14px}
+.af input{padding:12px 14px;border:2px solid #E6DCCB;border-radius:10px;font-size:1rem;font-family:inherit;width:100%;background:#fff}
+.af select,.af textarea{padding:12px 14px;border:2px solid #E6DCCB;border-radius:10px;font-size:1rem;font-family:inherit;width:100%;background:#fff}
+.al small{color:var(--mute)}
+.af label{display:grid;gap:6px;font-weight:600}
+.al{display:flex;gap:12px;align-items:center;margin-top:14px;background:#fff;padding:10px;box-shadow:var(--shadow)}
+.al img{width:70px;height:70px;object-fit:cover;border-radius:8px}
+.al span{flex:1;word-break:break-word}
+.cons{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--black);color:#fff;padding:16px 20px calc(16px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cons p{max-width:60ch;font-size:.95rem}
+.cons .btn{padding:9px 18px;margin-right:6px}
+.af input[type=checkbox]{width:auto}
+.af input[type=color]{width:56px;height:34px;padding:2px}
+.af label.ck{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.af details{background:#fff;padding:10px 14px;border-radius:10px}
+.pv{max-width:200px;border-radius:10px}
+.ir{display:grid;gap:8px;padding:10px;background:#fff;box-shadow:var(--shadow)}
+.al{flex-wrap:wrap}
+.al .btn{padding:6px 12px;font-size:.9rem}
+.al.sb{margin-left:24px}
+.adrow .cta{display:block;width:0;min-width:100%;box-sizing:border-box;margin-top:8px;padding:7px 10px;border-radius:999px;background:var(--gold);color:var(--black);font-weight:700;font-size:.9rem;text-align:center;line-height:1.25}
+.al .ac{flex:1 1 100%;display:grid;gap:8px}
+.ac input[type=text]{padding:10px 12px;border:2px solid #E6DCCB;border-radius:10px;font-size:.95rem;font-family:inherit;width:100%;background:#fff}
+.ac label{display:flex;gap:8px;align-items:center;font-weight:600}
+.ac .btn{justify-self:start}
+.appf{display:block;width:100%;height:calc(100vh - 130px);height:calc(100dvh - 130px);min-height:480px;border:0;border-radius:12px;background:#111}
+.provs{padding-top:24px}
+.pchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pchip{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border:2px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);font-weight:600;text-decoration:none}
+.pchip:hover{background:var(--navy);color:#fff}
+
+/* ===== CHOCOLAT (base du design 3) ===== */
+:root{--choc:#9A6B2F}
+#hero .btn,#hero .btn.line,footer .btn.lbl{background:#C28B47;border-color:#C28B47;color:#1C1108}
+footer .btn.blk{background:rgba(0,0,0,.35)}
+header{background:linear-gradient(160deg,#2B1A0C,#4A2E17);border-radius:0 0 40px 40px}
+footer{background:linear-gradient(200deg,#4A2E17,#2B1A0C);border-radius:40px 40px 0 0}
+.page .box{padding:0;overflow:hidden;border-radius:32px;box-shadow:var(--shadow);position:relative}
+.page .box::after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(transparent,rgba(43,26,12,.40));pointer-events:none}
+.page .ph{border-radius:0;aspect-ratio:4/3;width:100%}
+.search input,.af input,.af select,.af textarea{border-radius:14px}
+.al,.join{border-radius:20px}
+.adrow img{border-radius:20px}
+.cons{border-radius:24px 24px 0 0}
+
+/* ===== A : toutes les tuiles du même vert doux ===== */
+.card{border-radius:26px;box-shadow:none;background:#D6F0EC}
+.card .ph{background:rgba(255,255,255,.65);border-radius:20px}
+
+/* ===== Bouton « Notre projet » (PDF) ===== */
+.pdfb{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;min-height:44px;padding:10px 16px;border:0;border-radius:999px;background:#C28B47;color:#1C1108;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.pdfm{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#2B1A0C;padding-bottom:env(safe-area-inset-bottom)}
+.pdfm[hidden]{display:none}
+.pdfbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff}
+.pdfbar b{font-family:Lora,Georgia,serif;color:var(--brand);font-size:1.2rem}
+.pdfbar span{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pdfbar .btn{padding:8px 16px;font-size:.9rem}
+.pdff{flex:1;width:100%;border:0;background:#fff}
+
+/* ===== Tuiles de l'accueil : plus il y a de boutiques, plus elles rétrécissent (comme les icônes d'un téléphone) ===== */
+.grid.dn2{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid.dn3{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grid.dn4{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+@media(min-width:640px){
+.grid.dn2{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.grid.dn3{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.grid.dn4{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
+}
+body:not(.lst) .grid.dn2 .card{border-radius:22px;padding:8px 8px 10px}
+body:not(.lst) .grid.dn2 .card .ph{border-radius:16px;font-size:1.8rem}
+body:not(.lst) .grid.dn2 .card .hand{font-size:.85rem}
+body:not(.lst) .grid.dn2 .card h3{font-size:.9rem}
+body:not(.lst) .grid.dn2 .card p{display:none}
+body:not(.lst) .grid.dn3 .card{border-radius:18px;padding:6px 6px 8px}
+body:not(.lst) .grid.dn3 .card .ph{border-radius:13px;font-size:1.5rem}
+body:not(.lst) .grid.dn3 .card .hand,body:not(.lst) .grid.dn3 .card p,body:not(.lst) .grid.dn4 .card .hand,body:not(.lst) .grid.dn4 .card p{display:none}
+body:not(.lst) .grid.dn3 .card h3{font-size:.78rem}
+body:not(.lst) .grid.dn4 .card{border-radius:14px;padding:4px 4px 6px}
+body:not(.lst) .grid.dn4 .card .ph{border-radius:10px;font-size:1.2rem}
+body:not(.lst) .grid.dn4 .card h3{font-size:.7rem}
+body:not(.lst) .grid.dn3 .card h3,body:not(.lst) .grid.dn4 .card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="bar"><a class="brand-s" href="#">BuruNet</a>
+<div class="tools"><span class="lg"><button data-l="fr" lang="fr">Français</button>|<button data-l="ki" lang="rn">Kirundi</button></span></div></div>
+<div id="hero"></div></div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap"><div class="brand">BuruNet</div><p data-i="tag"></p><div class="fjoin"><span class="btn lbl" data-i="join"></span><div class="frow" id="fbtns"></div></div></div></footer>
+<button class="pdfb" id="pdfb" type="button" hidden></button>
+<div class="pdfm" id="pdfm" role="dialog" aria-modal="true" hidden></div>
+
+<script>
+/* ====== TES DONNÉES : modifie ici ======
+   Les textes peuvent être écrits en deux langues : {fr:"…", ki:"…"} (ou en simple texte).
+   - n      : nom de la boutique
+   - phone  : numéro complet, ex. "+25779123456"
+   - tag    : petite phrase en or au-dessus du nom (facultatif)
+   - desc   : description courte
+   - img    : photo, ex. "images/lumitel.jpg" (dossier "images" à côté de ce fichier)
+   - subs   : petites boutiques ou catégories à l'intérieur d'une boutique (mêmes champs)
+   - infos  : liste [[titre, texte], …] affichée sous la description
+   - subsTitle / subsWord : titre et mot utilisés pour les subs (facultatif) */
+let OWNER_PHONE = "+33781919679"; const OWNER_PHONE0 = OWNER_PHONE;
+
+/* Pages complètes copiées dans l'app : elles s'ouvrent sans connexion. Clé = identifiant de la boutique. */
+const PAGES = {
+"dorothee-shop": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<title>Dorothée Shop | Mode à Bujumbura<\/title>\n<meta name=\"theme-color\" content=\"#111111\">\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-title\" content=\"Dorothée Shop\">\n<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n<style>\n:root{--bg:#fff;--soft:#f3f1ed;--ink:#111;--muted:#666;--line:#e3e0da;--acc:#9a6b2f;--btn:#111;--bt:#fff;\nbox-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}\n@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){--bg:#121212;--soft:#1d1d1d;--ink:#f2f0ec;--muted:#a8a5a0;--line:#2e2e2e;--acc:#d6a860;--btn:#f2f0ec;--bt:#111}}\n:root[data-theme=\"dark\"]{--bg:#121212;--soft:#1d1d1d;--ink:#f2f0ec;--muted:#a8a5a0;--line:#2e2e2e;--acc:#d6a860;--btn:#f2f0ec;--bt:#111}\n*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}\nbody{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,\"Segoe UI\",Arial,sans-serif}\n.w{max-width:1100px;margin:0 auto;padding:0 18px}\n.top{background:var(--btn);color:var(--bt);text-align:center;font-size:14px;padding:8px 12px;letter-spacing:.04em}\nheader{border-bottom:1px solid var(--line);padding:16px 0}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}\n.logo{font:700 26px Georgia,serif;letter-spacing:.02em}.logo span{color:var(--acc)}\nnav a{color:var(--ink);text-decoration:none;margin-left:18px;font-weight:600;font-size:15px}\nnav b{background:var(--acc);color:#fff;border-radius:99px;padding:1px 8px;font-size:13px}\n.hero{background:var(--soft);padding:54px 0;text-align:center}\n.hero h1{font:700 clamp(32px,7vw,56px)/1.1 Georgia,serif;margin:0 0 12px}\n.hero p{color:var(--muted);margin:0 auto 24px;max-width:520px;font-size:19px}\n.btn{display:inline-block;background:var(--btn);color:var(--bt);padding:13px 28px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:700 16px system-ui,sans-serif;letter-spacing:.03em}\n.btn.o{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:11px 26px;margin-left:8px}\n.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:20px 0 4px}\n.chip{border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:9px 18px;border-radius:99px;cursor:pointer;font:600 15px system-ui,sans-serif}\n.chip.on{background:var(--ink);color:var(--bg)}\n#q{flex:1;min-width:180px;padding:11px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}\n#n{color:var(--muted);font-size:15px;margin:6px 0 16px}\n.g{display:grid;gap:22px 16px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));padding-bottom:50px}\n.im{aspect-ratio:3/4;background:var(--soft);display:grid;place-items:center;overflow:hidden;position:relative}\n.im img{width:100%;height:100%;object-fit:cover}\n.im svg{width:46%;stroke:var(--muted);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}\n.tg{position:absolute;top:8px;left:8px;background:var(--btn);color:var(--bt);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px}\n.fv{position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:21px;cursor:pointer;line-height:1}\n.fv.on{color:#c0392b}\n.cat{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-top:10px}\n.nm{font-weight:600;margin:2px 0}.pr{color:var(--muted);font-size:15px;margin-bottom:10px}\n.rs{display:block;width:100%;text-align:center;padding:11px;font-size:15px}\n.rs[aria-disabled=true]{opacity:.45;pointer-events:none}\n.info{background:var(--soft);padding:48px 0}.info .g{padding:0;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}\n.info h3{margin:0 0 6px;font:700 20px Georgia,serif}.info p{margin:0;color:var(--muted)}\nfooter{background:var(--btn);color:var(--bt);text-align:center;padding:26px 12px;font-size:15px}\n.md{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;justify-content:center;align-items:flex-start;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 20px;overflow:auto;z-index:50}\n.md[hidden]{display:none}\n.bx{background:var(--bg);color:var(--ink);width:100%;max-width:580px;padding:26px 24px;margin:auto;position:relative}\n.bx h2{font:700 26px Georgia,serif;margin:0 40px 10px 0}\n.bx .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer}\n.bx ol{padding-left:20px;margin:12px 0}.bx li{margin-bottom:8px}\n.bx .ab{background:var(--soft);padding:14px 16px;margin:16px 0}\n.bx .ab b{color:var(--acc)}\n.fl{list-style:none;padding:0;margin:14px 0}\n.fl li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:9px 0}\n.fl button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:15px;text-decoration:underline}\n.ct{padding:52px 0;text-align:center}.ct h2{font:700 30px Georgia,serif;margin:0 0 8px}.ct p{color:var(--muted);margin:0 auto;max-width:480px}\n.ct .nb{font:700 30px Georgia,serif;color:var(--ink);margin:16px 0 20px}.ct .btn{margin:4px}.ct .btn.o{margin-left:4px}.ct .ad{margin-top:18px;font-size:15px}\n.btn[aria-disabled=true]{opacity:.45;pointer-events:none}\n.lg{display:flex;align-items:center;gap:4px;font-size:15px}.lg button{border:0;background:none;color:var(--muted);font:600 15px system-ui,sans-serif;cursor:pointer;padding:6px}.lg button.on{color:var(--ink);text-decoration:underline}\n<\/style>\n<\/head>\n<body>\n<div class=\"top\" data-i=\"top\"><\/div>\n<header><div class=\"w\"><div class=\"logo\">Dorothée <span>Shop<\/span><\/div>\n<nav><a href=\"#catalogue\" data-i=\"nav_cat\"><\/a><a href=\"#contact\" data-i=\"nav_ct\"><\/a><a href=\"#\" id=\"how\" data-i=\"nav_how\"><\/a><a href=\"#\" id=\"favb\">♡ <span data-i=\"nav_fav\"><\/span> <b id=\"fc\">0<\/b><\/a><\/nav>\n<div class=\"lg\"><button data-l=\"fr\">FR<\/button>|<button data-l=\"ki\">KI<\/button><\/div><\/div><\/header>\n\n<div class=\"hero\"><div class=\"w\">\n<h1 data-i=\"h1\"><\/h1>\n<p data-i=\"hp\"><\/p>\n<a class=\"btn\" href=\"#catalogue\" data-i=\"btn_cat\"><\/a><a class=\"btn o\" href=\"#\" id=\"how2\" data-i=\"nav_how\"><\/a>\n<\/div><\/div>\n\n<section id=\"catalogue\"><div class=\"w\">\n<div class=\"bar\" id=\"types\"><\/div>\n<div class=\"bar\" id=\"chips\" style=\"padding-top:12px\"><\/div>\n<div class=\"bar\" style=\"padding-top:8px\"><input id=\"q\" type=\"search\" aria-label=\"Rechercher\"><\/div>\n<div id=\"n\"><\/div>\n<div class=\"g\" id=\"grid\"><\/div>\n<\/div><\/section>\n\n<section class=\"info\" id=\"infos\"><div class=\"w\"><div class=\"g\">\n<div><h3 data-i=\"i1t\"><\/h3><p data-i=\"i1x\"><\/p><\/div>\n<div><h3 data-i=\"i2t\"><\/h3><p data-i=\"i2x\"><\/p><\/div>\n<div><h3 data-i=\"i3t\"><\/h3><p data-i=\"i3x\"><\/p><\/div>\n<div><h3 data-i=\"i4t\"><\/h3><p data-i=\"i4x\"><\/p><\/div>\n<\/div><\/div><\/section>\n\n<section class=\"ct\" id=\"contact\"><div class=\"w\">\n<h2 data-i=\"nav_ct\"><\/h2>\n<p data-i=\"ct_p\"><\/p>\n<div class=\"nb\" id=\"cnum\"><\/div>\n<a class=\"btn\" id=\"cwa\" href=\"#\" data-i=\"ct_wa\"><\/a><a class=\"btn o\" id=\"ccall\" href=\"#\" data-i=\"ct_call\"><\/a>\n<p class=\"ad\" data-i=\"ct_ad\"><\/p>\n<\/div><\/section>\n\n<footer data-i=\"foot\"><\/footer>\n\n<div class=\"md\" id=\"m-how\" hidden><div class=\"bx\" role=\"dialog\" aria-modal=\"true\">\n<button class=\"x\" data-x aria-label=\"×\">×<\/button>\n<h2 data-i=\"how_t\"><\/h2>\n<p data-i=\"how_p\"><\/p>\n<ol><li data-i=\"s1\"><\/li><li data-i=\"s2\"><\/li><li data-i=\"s3\"><\/li><li data-i=\"s4\"><\/li><li data-i=\"s5\"><\/li><\/ol>\n<div class=\"ab\"><b data-i=\"ab_t\"><\/b> <span data-i=\"ab_x\"><\/span><\/div>\n<a class=\"btn\" href=\"#catalogue\" data-x data-i=\"btn_cat\"><\/a>\n<\/div><\/div>\n\n<div class=\"md\" id=\"m-fav\" hidden><div class=\"bx\" role=\"dialog\" aria-modal=\"true\">\n<button class=\"x\" data-x aria-label=\"×\">×<\/button>\n<h2 data-i=\"fav_t\"><\/h2>\n<div id=\"fb\"><\/div>\n<\/div><\/div>\n\n<script>\nvar NUM=\"33781919679\"; // NUMÉRO DE TEST (à remplacer par celui de la boutique, ex. 257XXXXXXXX)\nvar T={fr:{\ntop:\"Acheter · Louer · Réserver, depuis chez vous ou de l’étranger\",nav_cat:\"Catalogue\",nav_ct:\"Contact\",nav_how:\"Comment ça marche\",nav_fav:\"Favoris\",\nh1:\"Élégance et style, à Bujumbura\",hp:\"Robes, costumes, chemises, cravates et plus. Achetez, louez ou réservez votre article en un message WhatsApp.\",btn_cat:\"Voir le catalogue\",\nhow_t:\"Comment ça marche ?\",how_p:\"Ce site permet de consulter la boutique à distance, de commander ou de réserver sans avoir à vous déplacer.\",\ns1:\"Consultez le catalogue depuis chez vous, quand vous voulez.\",s2:\"Ajoutez vos coups de cœur ♡ : vos favoris sont gardés pour vous.\",s3:\"Envoyez un message WhatsApp à Dorothée : il contient l’article choisi et la liste de vos favoris.\",s4:\"Dorothée vous répond et confirme la disponibilité, le prix, la livraison ou le retrait, et le paiement.\",s5:\"Achetez, louez ou réservez votre article.\",\nab_t:\"Vous vivez à l’étranger ?\",ab_x:\"Vous pouvez louer, réserver ou acheter, pour vous ou pour un proche, sans vous déplacer. Tout est confirmé directement avec Dorothée avant tout paiement, et rien n’est payé sur ce site.\",\nfav_t:\"Mes favoris\",fav_empty:\"Aucun favori pour l’instant. Appuyez sur ♡ sur un article pour le garder ici.\",fav_note:\"Ces articles seront montrés à Dorothée dans votre message.\",rm:\"Retirer\",fav_send:\"Envoyer mes favoris à Dorothée\",wa_soon:\"WhatsApp bientôt\",\ni1t:\"Comment réserver ?\",i1x:\"Choisissez un article, appuyez sur le bouton WhatsApp et envoyez le message déjà prêt.\",i2t:\"Louer un article\",i2x:\"Certains articles sont à louer pour vos cérémonies. La durée et les conditions sont confirmées avec la boutique.\",i3t:\"Où nous trouver ?\",i3x:\"Bujumbura, Burundi. L’adresse exacte sera ajoutée bientôt.\",i4t:\"Paiement\",i4x:\"Le paiement se fait avec la boutique, pas sur ce site.\",\nct_p:\"Une question, un article à réserver ou à louer ? Écrivez-nous ou appelez-nous.\",ct_wa:\"Écrire sur WhatsApp\",ct_call:\"Appeler\",ct_ad:\"Bujumbura, Burundi · l’adresse exacte sera ajoutée bientôt\",ct_none:\"Numéro bientôt disponible\",foot:\"Dorothée Shop · Bujumbura, Burundi\",\nall:\"Tout\",buy:\"Achat\",rent:\"Location\",srch:\"Rechercher un article…\",one:\"article\",many:\"articles\",price:\"Prix à venir\",rprice:\"Prix de location à venir\",res:\"Réserver sur WhatsApp\",loc:\"Louer sur WhatsApp\",rsoon:\"Réservation bientôt\",\nc_Robes:\"Robes\",c_Costumes:\"Costumes\",c_Chemises:\"Chemises\",c_Cravates:\"Cravates\",c_Nylons:\"Nylons\",\nm_res:\"Bonjour Dorothée Shop, je souhaite réserver : \",m_rent:\"Bonjour Dorothée Shop, je souhaite louer : \",m_favs:\"Mes favoris :\",k_buy:\"(achat)\",k_rent:\"(location)\",m_fav:\"Bonjour Dorothée Shop, voici les articles qui m’intéressent :\",m_q:\"Bonjour Dorothée Shop, j’ai une question.\"},\nki:{\ntop:\"Kugura, Gukota, kubikisha\",nav_cat:\"Ibigurishwa\",nav_ct:\"Duhamagare\",nav_how:\"Intumbero yacu\",nav_fav:\"Ibishimwe\",\nh1:\"Kwambara neza i Bujumbura\",hp:\"Ikanzu, ikositime, ishati, ikaruvati (hamwe n'ibindi). Gura, kota canke ubikishe ivyo mwashimye biciye kuri WhatsApp\",btn_cat:\"Raba ibihari\",\nhow_t:\"Intumbero yacu\",how_p:\"Iyi page ishoboza abipfuza kuraba, gutumako no kubikisha ibidandazwa utarinze urishikira kukibanza.\",\ns1:\"Raba Ibigurishwa aho muherereye hose\",s2:\"Shirako agatima : ivyo mwashimye tubitegure kubwanyu\",s3:\"Turungikire biciye kuri WhatsApp : Message iza irimwo ivyo mwahisemwo n'ivyo mwashimye\",s4:\"Turabishura, tubabwire ko ivyo mwaguze bikihari, ibiciro, gutora ivyaguzwe hamwe no kuriha\",s5:\"Kugura, Gukota no Kubikisha\",\nab_t:\"Muba hanze y'igihugu ?\",ab_x:\"Murashobora gukota, kubikisha canke kugura, mwigurira canke mugurira incuti, mutarinze murishikira. Vyose vyemezwa na Dorothée imbere yo kuriha, vyose bigurigwa kuri Boutique.\",\nfav_t:\"Ivyo nashimye\",fav_empty:\"Nta kirashimwe uyu mwanya. Fyonda kugatima kuco mwashimye mukibike ngaha\",fav_note:\"Ivyo mwahisemwo bizoca bigaragara muri message yanyu\",rm:\"Gufuta\",fav_send:\"kurungika ivyo nahisemwo\",wa_soon:\"WhatsApp vuba\",\ni1t:\"Ingene mubikisha\",i1x:\"Rungika message\",i2t:\"Gukota\",i2x:\"Ibidandazwa bimwe bimwe vyemerewe gukota gusa, igihe n'ibisabwa bibanje kwemezwa\",i3t:\"Aho mudusanga\",i3x:\"Bujumbura, Burundi. Ikibanza kizomenyeshwa vuba\",i4t:\"Kuriha\",i4x:\"Kuriha bibera kuri Boutique\",\nct_p:\"Ikibazo, Twandikire canke muduhamagare\",ct_wa:\"Kwandika kuri WhatsApp\",ct_call:\"Kuduhamagara\",ct_ad:\"Bujumbura, Burundi. Ikibanza kizomenyeshwa vuba\",ct_none:\"Numero\",foot:\"Dorothée Shop. Bujumbura, Burundi\",\nall:\"Vyose\",buy:\"Ibigurishwa\",rent:\"Ibikoteshwa\",srch:\"Kurondera\",one:\"ibihari\",many:\"ibihari\",price:\"Ibiciro\",rprice:\"Ibiciro vyo Gukota\",res:\"Bikisha\",loc:\"Kota aha\",rsoon:\"Kubikisha\",\nc_Robes:\"Ikanzu\",c_Costumes:\"Ikositime\",c_Chemises:\"Ishati\",c_Cravates:\"Ikaruvati\",c_Nylons:\"Imvutano\",\nm_res:\"Mwiriwe Dorothée Shop, Nipfuza kubikisha : \",m_rent:\"Mwiriwe Dorothée Shop, Nipfuza gukota : \",m_favs:\"Ivyo nashimye :\",k_buy:\"(kugura)\",k_rent:\"(gukota)\",m_fav:\"Mwiriwe Dorothée Shop, ibi nivyo nahisemwo :\",m_q:\"Mwiriwe Dorothée Shop, ndafise ikibazo :\"}};\nvar L=\"fr\";try{if(localStorage.getItem(\"ds_lang\")===\"ki\")L=\"ki\"}catch(e){}\nfunction t(k){return T[L][k]}\nfunction A(c,n,ty){return{c:c,n:n,p:\"\",i:\"\",t:ty||\"Achat\"}}\nvar P=[A(\"Robes\",\"Robe élégante (exemple)\"),A(\"Robes\",\"Robe de soirée (exemple)\"),A(\"Robes\",\"Robe décontractée (exemple)\"),\nA(\"Costumes\",\"Costume classique (exemple)\"),A(\"Costumes\",\"Costume de cérémonie (exemple)\"),\nA(\"Chemises\",\"Chemise (exemple)\"),A(\"Chemises\",\"Chemise de nylon (exemple)\"),\nA(\"Cravates\",\"Cravate unie (exemple)\"),A(\"Cravates\",\"Cravate à motifs (exemple)\"),\nA(\"Nylons\",\"Nylon (exemple)\"),A(\"Nylons\",\"Nylon noir (exemple)\"),\nA(\"Robes\",\"Robe de cérémonie (exemple)\",\"Location\"),A(\"Costumes\",\"Costume de mariage (exemple)\",\"Location\"),A(\"Cravates\",\"Cravate de cérémonie (exemple)\",\"Location\")];\nP.forEach(function(x,i){x.k=\"a\"+i});\nvar cats=[\"Tout\"].concat(P.map(function(x){return x.c}).filter(function(v,i,a){return a.indexOf(v)===i}));\nvar types=[\"Tout\",\"Achat\",\"Location\"];\nvar cur=\"Tout\",ty=\"Tout\",F=[],$=function(i){return document.getElementById(i)},qa=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};\ntry{F=JSON.parse(localStorage.getItem(\"ds_fav\")||\"[]\")}catch(e){F=[]}\nfunction G(k){return P.filter(function(x){return x.k===k})[0]}\nF=F.filter(G);\nfunction sv(){try{localStorage.setItem(\"ds_fav\",JSON.stringify(F))}catch(e){}}\nvar ico='<svg viewBox=\"0 0 48 48\"><path d=\"M24 12a4 4 0 1 1 4 4v3L44 31a3 3 0 0 1-2 5H6a3 3 0 0 1-2-5l16-12v-3\"/><\/svg>';\nfunction esc(s){return s.replace(/[&<>\"]/g,function(c){return{\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\"}[c]})}\nfunction lab(c){return c===\"Tout\"?t(\"all\"):c===\"Achat\"?t(\"buy\"):c===\"Location\"?t(\"rent\"):t(\"c_\"+c)}\nfunction lnk(m){return NUM?'href=\"https://wa.me/'+NUM+'?text='+encodeURIComponent(m)+'\" target=\"_blank\" rel=\"noopener noreferrer\"':'href=\"#\" aria-disabled=\"true\"'}\nfunction favTxt(){return F.length?\"\\n\\n\"+t(\"m_favs\")+\"\\n\"+F.map(function(k){var x=G(k);return \"• \"+x.n+\" \"+(x.t===\"Location\"?t(\"k_rent\"):t(\"k_buy\"))}).join(\"\\n\"):\"\"}\nfunction draw(){var q=$(\"q\").value.toLowerCase().trim();\nvar R=P.filter(function(x){return(cur===\"Tout\"||x.c===cur)&&(ty===\"Tout\"||x.t===ty)&&(x.n+\" \"+lab(x.c)).toLowerCase().indexOf(q)>-1});\n$(\"n\").textContent=R.length+\" \"+(R.length>1?t(\"many\"):t(\"one\"));\n$(\"grid\").innerHTML=R.map(function(x){var loc=x.t===\"Location\",on=F.indexOf(x.k)>-1;\nvar msg=t(loc?\"m_rent\":\"m_res\")+x.n+\" (\"+lab(x.c)+\").\"+favTxt();\nreturn '<article><div class=\"im\">'+(x.i?'<img src=\"'+esc(x.i)+'\" alt=\"'+esc(x.n)+'\" loading=\"lazy\">':ico)+'<span class=\"tg\">'+lab(x.t)+'<\/span><button class=\"fv'+(on?\" on\":\"\")+'\" data-k=\"'+x.k+'\" aria-pressed=\"'+on+'\" aria-label=\"♡\">'+(on?\"♥\":\"♡\")+'<\/button><\/div><div class=\"cat\">'+esc(lab(x.c))+'<\/div><div class=\"nm\">'+esc(x.n)+'<\/div><div class=\"pr\">'+(x.p?esc(x.p):t(loc?\"rprice\":\"price\"))+'<\/div><a class=\"btn rs\" '+lnk(msg)+'>'+(NUM?t(loc?\"loc\":\"res\"):t(\"rsoon\"))+'<\/a><\/article>'}).join(\"\")}\nfunction rf(){$(\"fc\").textContent=F.length;\nif(!F.length){$(\"fb\").innerHTML=\"<p>\"+t(\"fav_empty\")+\"<\/p>\";return}\n$(\"fb\").innerHTML=\"<p>\"+t(\"fav_note\")+'<\/p><ul class=\"fl\">'+F.map(function(k){var x=G(k);return '<li><span>'+esc(x.n)+' · '+lab(x.t)+'<\/span><button data-r=\"'+k+'\">'+t(\"rm\")+'<\/button><\/li>'}).join(\"\")+'<\/ul><a class=\"btn rs\" '+lnk(t(\"m_fav\")+favTxt())+'>'+(NUM?t(\"fav_send\"):t(\"wa_soon\"))+'<\/a>'}\nfunction rc(){[[\"types\",types,ty],[\"chips\",cats,cur]].forEach(function(a){$(a[0]).innerHTML=a[1].map(function(c){return '<button class=\"chip'+(c===a[2]?\" on\":\"\")+'\" data-c=\"'+c+'\">'+esc(lab(c))+'<\/button>'}).join(\"\")})}\nfunction ap(){document.documentElement.lang=L===\"ki\"?\"rn\":\"fr\";\nqa(\"[data-i]\").forEach(function(e){e.textContent=t(e.dataset.i)});$(\"q\").placeholder=t(\"srch\");\nqa(\".lg button\").forEach(function(b){b.classList.toggle(\"on\",b.dataset.l===L)});\nvar cw=$(\"cwa\"),cc=$(\"ccall\"),cn=$(\"cnum\");\nif(NUM){cn.textContent=\"+\"+NUM;cw.href=\"https://wa.me/\"+NUM+\"?text=\"+encodeURIComponent(t(\"m_q\")+favTxt());cc.href=\"tel:+\"+NUM;cw.target=cc.target=\"_blank\";cw.rel=cc.rel=\"noopener noreferrer\"}\nelse{cn.textContent=t(\"ct_none\");cw.setAttribute(\"aria-disabled\",\"true\");cc.setAttribute(\"aria-disabled\",\"true\")}\nrc();rf();draw()}\n$(\"types\").addEventListener(\"click\",function(e){var b=e.target.closest(\".chip\");if(b){ty=b.dataset.c;rc();draw()}});\n$(\"chips\").addEventListener(\"click\",function(e){var b=e.target.closest(\".chip\");if(b){cur=b.dataset.c;rc();draw()}});\n$(\"grid\").addEventListener(\"click\",function(e){var b=e.target.closest(\".fv\");if(!b)return;var k=b.dataset.k,i=F.indexOf(k);\nif(i>-1)F.splice(i,1);else F.push(k);sv();rf();draw()});\n$(\"fb\").addEventListener(\"click\",function(e){var b=e.target.closest(\"[data-r]\");if(!b)return;F.splice(F.indexOf(b.dataset.r),1);sv();rf();draw()});\nfunction op(id){return function(e){e.preventDefault();$(id).hidden=false}}\n$(\"how\").addEventListener(\"click\",op(\"m-how\"));$(\"how2\").addEventListener(\"click\",op(\"m-how\"));$(\"favb\").addEventListener(\"click\",op(\"m-fav\"));\nqa(\".md\").forEach(function(m){m.addEventListener(\"click\",function(e){if(e.target===m||e.target.closest(\"[data-x]\"))m.hidden=true})});\ndocument.addEventListener(\"click\",function(e){var a=e.target.closest&&e.target.closest('a[href^=\"https://wa.me/\"]');if(!a)return;e.preventDefault();var u=a.href,w=null;if(window.self===window.top){window.location.href=u;return}try{w=window.open(u,\"_blank\")}catch(x){}if(w)return;try{window.top.location.href=u;return}catch(x){}var b=document.getElementById(\"wafb\");if(!b){b=document.createElement(\"div\");b.id=\"wafb\";b.style.cssText=\"position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#fff;color:#111;border:1px solid #ccc;border-radius:12px;padding:14px;font:14px/1.4 sans-serif;box-shadow:0 4px 20px rgba(0,0,0,.25)\";document.body.appendChild(b)}b.innerHTML=\"\";var p=document.createElement(\"p\");p.style.margin=\"0 0 8px\";p.textContent=\"WhatsApp ne s’ouvre pas ici. Copiez ce lien et ouvrez-le dans votre navigateur :\";var i=document.createElement(\"input\");i.readOnly=true;i.value=u;i.style.cssText=\"width:100%;box-sizing:border-box;padding:8px;font-size:13px\";i.onfocus=function(){i.select()};var c=document.createElement(\"button\");c.textContent=\"Fermer\";c.style.cssText=\"margin-top:8px;padding:8px 14px\";c.onclick=function(){b.remove()};b.appendChild(p);b.appendChild(i);b.appendChild(c)});\ndocument.addEventListener(\"keydown\",function(e){if(e.key===\"Escape\")qa(\".md\").forEach(function(m){m.hidden=true})});\nqa(\".lg button\").forEach(function(b){b.addEventListener(\"click\",function(){L=b.dataset.l;try{localStorage.setItem(\"ds_lang\",L)}catch(e){}ap()})});\n$(\"q\").addEventListener(\"input\",draw);ap();\n\n<\/script>\n<\/body>\n<\/html>\n"
+};
+
+const SHOPS = [
+  {n:"Croix-Rouge du Burundi"},
+  {n:"Lumitel"},
+  {n:"FOMI"},
+  {n:"OTB"},
+  {n:"Le Parisien"},
+  {n:"VillageMarket", subs:[{n:"Petite boutique 1"},{n:"Petite boutique 2"}]},
+  {n:"KuMutoyi"},
+  {n:"Dorothee-Shop", fav:true,
+    tag:{fr:"Élégance et style, à Bujumbura", ki:"Kwambara neza i Bujumbura"},
+    desc:{fr:"Robes, costumes, chemises, cravates et plus. Achetez, louez ou réservez votre article en un message WhatsApp.", ki:"Ikanzu, ikositime, ishati, ikaruvati (hamwe n’ibindi). Gura, kota canke ubikishe ivyo mwashimye biciye kuri WhatsApp"},
+    subsTitle:{fr:"Le catalogue", ki:"Ibihari"}, subsWord:{fr:"catégories", ki:"ibice"},
+    subs:[
+      {n:{fr:"Robes", ki:"Ikanzu"}, desc:{fr:"Robes en achat ou en location.", ki:"Ikanzu zo kugura canke gukota."}},
+      {n:{fr:"Costumes", ki:"Ikositime"}, desc:{fr:"Costumes en achat ou en location.", ki:"Ikositime zo kugura canke gukota."}},
+      {n:{fr:"Chemises", ki:"Ishati"}, desc:{fr:"Chemises à acheter.", ki:"Ishati zo kugura."}},
+      {n:{fr:"Cravates", ki:"Ikaruvati"}, desc:{fr:"Cravates en achat ou en location.", ki:"Ikaruvati zo kugura canke gukota."}},
+      {n:{fr:"Nylons", ki:"Imvutano"}, desc:{fr:"Nylons à acheter.", ki:"Imvutano zo kugura."}}],
+    infos:[
+      [{fr:"Comment réserver ?", ki:"Ingene mubikisha"}, {fr:"Choisissez un article, appuyez sur le bouton WhatsApp et envoyez le message déjà prêt.", ki:"Rungika message"}],
+      [{fr:"Louer un article", ki:"Gukota"}, {fr:"Certains articles sont à louer pour vos cérémonies. La durée et les conditions sont confirmées avec la boutique.", ki:"Ibidandazwa bimwe bimwe vyemerewe gukota gusa, igihe n’ibisabwa bibanje kwemezwa"}],
+      [{fr:"Où nous trouver ?", ki:"Aho mudusanga"}, {fr:"Bujumbura, Burundi. L’adresse exacte sera ajoutée bientôt.", ki:"Bujumbura, Burundi. Ikibanza kizomenyeshwa vuba"}],
+      [{fr:"Paiement", ki:"Kuriha"}, {fr:"Le paiement se fait avec la boutique, pas sur cette application.", ki:"Kuriha bibera kuri Boutique"}],
+      [{fr:"Vous vivez à l’étranger ?", ki:"Muha hanze y’igihugu ?"}, {fr:"Vous pouvez louer, réserver ou acheter, pour vous ou pour un proche, sans vous déplacer. Tout est confirmé directement avec Dorothée avant tout paiement.", ki:"Murashobora gukota, kubikisha canke kugura, mwigurira canke mugurira incuti, mutarinze murishikira. Vyose vyemezwa na Dorothée imbere yo kuriha."}]]},
+  {n:"Photographe"},
+  {n:"Salle de Réception"},
+  {n:"Siyoni"},
+  {n:"Cotebu"}
+];
+/* ====== FIN DES DONNÉES ====== */
+
+/* ====== TEXTES DE L'APPLICATION (français / kirundi) ====== */
+const U = {
+fr:{tag:"Les boutiques et services du Burundi, à portée de main.",see:"Voir les boutiques",join:"Rejoindre BuruNet",shops:"Nos boutiques",disc:"à découvrir",lead:"Choisis une boutique pour la découvrir et la contacter directement.",search:"Chercher une boutique",empty:"Aucune boutique trouvée. Essaie un autre nom.",jt:"Ta boutique sur BuruNet",jx:"Tu veux faire apparaître ta boutique ou ton service ici ? Contacte-nous sur WhatsApp.",jpx:"Écris-nous sur WhatsApp pour présenter ta boutique ou ton service. Nous te répondrons pour la suite.",all:"Toutes les boutiques",soon:"La description de cette boutique sera ajoutée bientôt.",wa:"Écrire sur WhatsApp",nowa:"Numéro bientôt disponible",favs:"Favoris",favT:"Mes favoris",favEmpty:"Aucun favori pour l’instant. Appuie sur ♡ pour garder une boutique ici.",favHint:"Appuie sur une boutique pour la rouvrir, ou sur ♥ pour la retirer.",favOn:"♥ Dans mes favoris",favOff:"♡ Ajouter aux favoris",fav:"Favori",shopsW:"boutiques",toSee:"à découvrir",shopsOf:"Les boutiques de",provT:"Par province",wa2:"Nous écrire sur WhatsApp",provEmpty:"Aucune boutique dans cette province pour l’instant."},
+ki:{tag:"Amabutike n’ibindi bikorwa vyo mu Burundi, biri mu kiganza cawe.",see:"Raba amabutike",join:"Kwinjira muri BuruNet",shops:"Amabutike yacu",disc:"ayo kuraba",lead:"Hitamwo ibutike urabe, maze wandikire nyeneryo kuri WhatsApp.",search:"Kurondera ibutike canke ibindi",empty:"Ico murondera ntikiraboneka. Gerageza irindi zina.",jt:"Ibutike yawe kuri BuruNet",jx:"Urashaka ko ibutike yawe canke ico ukora kigaragara hano ? Twandikire kuri WhatsApp.",jpx:"Twandikire kuri WhatsApp werekane ibutike yawe canke ico ukora. Tuzogusubiza vuba maze ibikorwa vyawe bimenyekane.",all:"Amabutike yose",soon:"Ibikorwa vyacu bizoshirwaho vuba.",wa:"Kwandika kuri WhatsApp",nowa:"Numero izoboneka vuba",favs:"Ibishimwe",favT:"Ivyo nashimye",favEmpty:"Nta kirashimwa uyu mwanya. Fyonda ♡ kugira ubike icukunda ngaha.",favHint:"Fyonda kw'ifoto ubone ibikorwa vyacu, canke ♥ kugira urikuremwo.",favOn:"♥ Biri mu bishimwe",favOff:"♡ Gushira mu bishimwe",fav:"Gushima",shopsW:"amabutike n'ibindi bikorwa",toSee:"ayo kuraba",shopsOf:"Amabutike ya",provT:"Ukurikije intara",wa2:"Twandikire kuri WhatsApp",provEmpty:"Nta butike riraba muri iyi ntara ubu."}};
+/* ====== MESSAGES AUTOMATIQUES WHATSAPP ====== */
+const M = {
+fr:{hi:n=>`Bonjour ${n}, je vous contacte depuis BuruNet.`,sub:(p,n)=>`Bonjour ${p}, je vous contacte depuis BuruNet au sujet de : ${n}.`,join:"Bonjour, je souhaite ajouter ma boutique sur BuruNet.",favs:"Mes favoris :",ad:t=>t?`Bonjour, je suis intéressé(e) par votre affiche « ${t} » vue sur BuruNet.`:"Bonjour, je suis intéressé(e) par votre affiche vue sur BuruNet."},
+ki:{hi:n=>`Mwiriwe ${n}, ndabandikiye mvuye kuri BuruNet.`,sub:(p,n)=>`Mwiriwe ${p}, ndabandikiye mvuye kuri BuruNet kubijanye na : ${n}.`,join:"Mwiriwe, nipfuza ko ibutike yanje ija kuri BuruNet.",favs:"Ivyo nashimye :",ad:t=>t?`Mwiriwe, ndashimishijwe n’itangazo ryanyu « ${t} » nabonye kuri BuruNet.`:"Mwiriwe, ndashimishijwe n’itangazo ryanyu nabonye kuri BuruNet."}};
+
+let VW = "g"; try { if (localStorage.getItem("bn_view") === "l") VW = "l"; } catch (e) {}
+let L = "fr"; try { if (localStorage.getItem("bn_lang") === "ki") L = "ki"; } catch (e) {}
+let FAV = []; try { FAV = JSON.parse(localStorage.getItem("bn_fav") || "[]"); } catch (e) {}
+const $ = id => document.getElementById(id);
+const u = k => U[L][k];
+const x = v => v == null ? "" : typeof v === "string" ? v : (v[L] || v.fr || "");
+const fr = v => typeof v === "string" ? v : v.fr;
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slug = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const PROV = [{id:"bujumbura",n:"Bujumbura"},{id:"gitega",n:"Gitega"},{id:"butanyerera",n:"Butanyerera"},{id:"burunga",n:"Burunga"},{id:"buhumuza",n:"Buhumuza"}];
+const CAT0 = [{id:"boutiques",n:"Boutiques",nk:"Amabutike"},{id:"reseaux",n:"Réseaux sociaux",nk:"Imbuga nkoranyambaga"},{id:"autres",n:"Autres",nk:"Ibindi"}];
+let CATS = CAT0;
+const byId = {};
+SHOPS.forEach(s => {
+  s.id = slug(fr(s.n)); s.phone = s.phone || "+257"; byId[s.id] = s;
+  (s.subs || []).forEach(t => { t.id = s.id + "--" + slug(fr(t.n)); t.phone = t.phone || s.phone; t.parent = s; byId[t.id] = t; });
+});
+FAV = FAV.filter(i => byId[i]);
+const isFav = id => FAV.indexOf(id) > -1;
+const saveFav = () => { try { localStorage.setItem("bn_fav", JSON.stringify(FAV)); } catch (e) {} };
+
+const wa = (p, m) => { const d = p.replace(/\D/g,""); return d.length >= 11 ? "https://wa.me/" + d + "?text=" + encodeURIComponent(m) : null; };
+const waBtn = (s, m) => { const l = wa(s.phone, m); return l ? `<a class="btn wa" href="${l}">${u("wa")}</a>` : `<span class="btn off">${u("nowa")}</span>`; };
+function msg(s) {
+  const m = M[L]; let t = s.parent ? m.sub(x(s.parent.n), x(s.n)) : m.hi(x(s.n));
+  const f = ((s.parent || s).subs || []).filter(q => isFav(q.id));
+  if (f.length) t += "\n\n" + m.favs + "\n" + f.map(q => "• " + x(q.n)).join("\n");
+  return t;
+}
+const cs = s => { const c = s.col || (s.parent && s.parent.col); return c ? ` style="--navy:${c};--sky:color-mix(in srgb,${c} 16%,#fff)"` : ""; };
+const pic = s => s.img ? `<img src="${s.img}" alt="${esc(x(s.n))}" loading="lazy">` : x(s.n)[0];
+const canFav = s => !!(s.parent && s.parent.fav);
+const heart = s => !canFav(s) ? "" : `<button class="fv${isFav(s.id) ? " on" : ""}" data-f="${s.id}" aria-pressed="${isFav(s.id)}" aria-label="${u("fav")}">${isFav(s.id) ? "♥" : "♡"}</button>`;
+const card = (s, showParent) => {
+  const tag = s.tag ? x(s.tag) : (showParent && s.parent ? x(s.parent.n) : "");
+  const sub = s.subs ? `${s.subs.length} ${x(s.subsWord) || u("shopsW")} ${u("toSee")}` : x(s.desc);
+  return `<div class="card"${cs(s)}>${PAGES[s.id] ? `<a class="cl" href="#app-${s.id}">` : s.link ? `<a class="cl" href="${esc(s.link)}" target="_blank" rel="noopener">` : `<a class="cl" href="#${s.id}">`}<div class="ph">${pic(s)}</div><div class="ct">${tag ? `<span class="hand">${tag}</span>` : ""}<h3>${x(s.n)}</h3>${sub ? `<p>${sub}</p>` : ""}</div></a>${heart(s)}</div>`;
+};
+const backL = (href, label) => `<a class="back" href="${href}" data-back>‹ ${label}</a>`;
+const crumbs = s => s.parent ? `<nav class="crumbs">${backL("#", u("all"))}<span>›</span><a class="back" href="#${s.parent.id}" data-back>${x(s.parent.n)}</a></nav>` : `<nav class="crumbs">${backL("#", u("all"))}</nav>`;
+
+const app = $("app");
+let Q = "", go = false; const pos = {};
+const key = () => decodeURIComponent(location.hash.slice(1));
+
+function drawGrid() {
+  const f = Q.trim().toLowerCase();
+  const it = SHOPS.filter(s => x(s.n).toLowerCase().includes(f));
+  const ids = CATS.map(c => c.id);
+  const dn = SHOPS.length > 40 ? "dn4" : SHOPS.length > 18 ? "dn3" : SHOPS.length > 8 ? "dn2" : "";
+  const grp = c => it.filter(s => (ids.includes(s.cg) ? s.cg : ids[0]) === c.id);
+  const html = CATS.length ? CATS.map(c => { const l = grp(c); return l.length ? `<h3 class="cat">${esc(L === "ki" && c.nk ? c.nk : c.n)}</h3><div class="grid ${dn}">${l.map(s => card(s)).join("")}</div>` : ""; }).join("") : (it.length ? `<div class="grid ${dn}">${it.map(s => card(s)).join("")}</div>` : "");
+  $("grid").innerHTML = html || `<p class="empty">${u("empty")}</p>`;
+}
+function home() {
+  $("hero").innerHTML = `<h1>BuruNet</h1><p>${u("tag")}</p><div class="hero-btns"><button class="btn" id="seeShops">${u("see")}</button><a class="btn line" href="#rejoindre">${u("join")}</a></div>`;
+  app.innerHTML = `<div id="ads"></div><section class="provs"><span class="hand">${u("provT")}</span><div class="pchips">${PROV.map(p => `<a class="pchip" href="#prov-${p.id}">${p.n}</a>`).join("")}</div></section><section class="section" id="boutiques"><span class="hand">${u("disc")}</span><h2 class="title">${u("shops")}</h2><p class="lead">${u("lead")}</p>
+    <div class="search"><div class="vw"><button data-v="g" aria-label="2">▦</button><button data-v="l" aria-label="1">☰</button></div><input id="q" type="search" placeholder="${u("search")}" value="${esc(Q)}" aria-label="${u("search")}"></div><div id="grid"></div></section>`;
+  drawGrid(); drawAds();
+  $("q").addEventListener("input", e => { Q = e.target.value; drawGrid(); });
+  $("seeShops").addEventListener("click", () => $("boutiques").scrollIntoView({behavior:"smooth"}));
+}
+function shop(s) {
+  const b = crumbs(s);
+  app.innerHTML = `${b}<article class="page"${cs(s)}><div class="box"><div class="ph">${pic(s)}</div></div>
+    ${s.tag ? `<span class="hand">${x(s.tag)}</span>` : ""}<h2 style="margin-top:16px">${x(s.n)}</h2>
+    <p class="desc">${x(s.desc) || u("soon")}</p>
+    <div class="row">${waBtn(s, msg(s))}${canFav(s) ? `<button class="btn fav${isFav(s.id) ? " on" : ""}" data-f="${s.id}">${isFav(s.id) ? u("favOn") : u("favOff")}</button>` : ""}${s.fav ? `<a class="btn fav" href="#favoris">♡ ${u("favT")} (${FAV.length})</a>` : ""}</div>
+    ${s.subs ? `<h3>${x(s.subsTitle) || u("shopsOf") + " " + x(s.n)}</h3><div class="grid">${s.subs.map(t => card(t)).join("")}</div>` : ""}
+    ${(s.infos || []).map(i => `<h3>${x(i[0])}</h3><p class="desc">${x(i[1])}</p>`).join("")}</article>`;
+}
+function provP(pr) {
+  const it = SHOPS.filter(s => s.pv === pr.id);
+  app.innerHTML = `${backL("#", u("all"))}<section class="section" style="padding-top:8px"><span class="hand">${u("provT")}</span><h2 class="title">${pr.n}</h2><div class="grid">${it.map(s => card(s)).join("") || `<p class="empty">${u("provEmpty")}</p>`}</div></section>`;
+}
+function appP(sid) {
+  app.innerHTML = `${backL("#", u("all"))}<div id="appbox"></div>`;
+  const f = document.createElement("iframe"); f.className = "appf"; f.title = sid; f.srcdoc = PAGES[sid]; $("appbox").appendChild(f);
+}
+function favs() {
+  const it = FAV.map(i => byId[i]);
+  const FS = SHOPS.filter(s => s.fav)[0];
+  app.innerHTML = `<nav class="crumbs">${backL("#", u("all"))}${FS ? `<span>›</span><a class="back" href="#${FS.id}" data-back>${x(FS.n)}</a>` : ""}</nav><section class="section" style="padding-top:8px"><h2 class="title">${u("favT")}</h2><p class="lead">${it.length ? u("favHint") : u("favEmpty")}</p><div class="grid">${it.map(s => card(s, true)).join("")}</div></section>`;
+}
+function joinP() {
+  app.innerHTML = `${backL("#", u("all"))}<article class="page"><h2>${u("join")}</h2><p class="desc">${u("jpx")}</p><div class="row">${waBtn({phone: OWNER_PHONE}, M[L].join)}${mailBtn("fav")}</div></article>`;
+}
+function ui() {
+  document.body.classList.toggle("lst", VW === "l");
+  document.querySelectorAll(".vw button").forEach(b => b.classList.toggle("on", b.dataset.v === VW));
+  document.documentElement.lang = L === "ki" ? "rn" : "fr";
+  document.querySelectorAll("[data-i]").forEach(e => e.textContent = u(e.dataset.i));
+  document.querySelectorAll(".lg button").forEach(b => b.classList.toggle("on", b.dataset.l === L));
+  $("fbtns").innerHTML = waBtn({phone: OWNER_PHONE}, M[L].join).replace(u("wa"), u("wa2")) + mailBtn("blk", "", M[L].join);
+  pdfUI();
+}
+function render() {
+  const id = key();
+  const page = id === "admin" ? () => { $("hero").innerHTML = ""; adminP(); }
+    : id === "rejoindre" ? () => { $("hero").innerHTML = ""; joinP(); }
+    : id.indexOf("prov-") === 0 && PROV.some(p => "prov-" + p.id === id) ? () => { $("hero").innerHTML = ""; provP(PROV.filter(p => "prov-" + p.id === id)[0]); }
+    : id.indexOf("app-") === 0 && PAGES[id.slice(4)] ? () => { $("hero").innerHTML = ""; appP(id.slice(4)); }
+    : id === "favoris" ? () => { $("hero").innerHTML = ""; favs(); }
+    : byId[id] ? () => { $("hero").innerHTML = ""; shop(byId[id]); } : home;
+  document.body.classList.toggle("home", page === home);
+  page(); ui();
+}
+function refresh() { const y = window.scrollY; render(); window.scrollTo(0, y); }
+
+document.addEventListener("click", e => {
+  const vw = e.target.closest("[data-v]");
+  if (vw) { VW = vw.dataset.v; try { localStorage.setItem("bn_view", VW); } catch (x) {} ui(); return; }
+  const l = e.target.closest("[data-l]");
+  if (l) { L = l.dataset.l; try { localStorage.setItem("bn_lang", L); } catch (x) {} refresh(); return; }
+  const f = e.target.closest("[data-f]");
+  if (f) { e.preventDefault(); const i = FAV.indexOf(f.dataset.f); if (i > -1) FAV.splice(i, 1); else FAV.push(f.dataset.f); saveFav(); refresh(); return; }
+  const b = e.target.closest("a[data-back]");
+  if (b) { e.preventDefault(); const t = b.getAttribute("href").slice(1); if (t !== key()) { pos[key()] = window.scrollY; location.hash = t; } return; }
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.getAttribute("href").slice(1) !== key()) { pos[key()] = window.scrollY; go = true; }
+});
+window.addEventListener("hashchange", () => {
+  render();
+  window.scrollTo(0, go ? 0 : (pos[key()] || 0));
+  go = false;
+});
+/* ====== PUBLICITÉS + ADMIN + STATISTIQUES (Firebase) ====== */
+const FB = {apiKey:"AIzaSyDVZntQOg_1ogDUXwuwtV3JBcvvseNSnrY", projectId:"burunet", measurementId:"G-RTHR4RT4J8"};
+const ADS_URL = "https://firestore.googleapis.com/v1/projects/" + FB.projectId + "/databases/(default)/documents/ads";
+const MAX_ADS = 50;
+const CTA0 = {fr: "Cliquer pour s’inscrire 👆🏾", ki: "Fyonda kugira wiyandikishe 👆🏾"};
+const TT = {
+fr:{mail:"Nous écrire par e-mail", mb:"Bonjour, je vous contacte depuis BuruNet.\n\n", ads:"À la une", cons:"BuruNet mesure de façon anonyme le nombre de visites pour s’améliorer. Tu acceptes ?", yes:"Accepter", no:"Refuser"},
+ki:{mail:"Twandikire kuri e-mail", mb:"Mwiriwe, ndabandikiye mvuye kuri BuruNet.\n\n", ads:"Amatangazo", cons:"BuruNet iraharura abayikoresha ata zina ryabo kugira itere imbere. Uravyemera ?", yes:"Kwemera", no:"Kwanka"}};
+let ADS = []; try { ADS = JSON.parse(localStorage.getItem("bn_ads") || "[]"); } catch (e) {}
+let TOK = null;
+const okLink = l => /^(https?:\/\/|#)/.test(l);
+
+/* --- Affiches : lecture (publique) --- */
+async function fetchAds() {
+  const r = await fetch(ADS_URL + "?pageSize=" + MAX_ADS + "&key=" + FB.apiKey);
+  if (!r.ok) throw new Error(r.status);
+  const j = await r.json();
+  return (j.documents || []).map(d => { const f = d.fields || {};
+    return {id: d.name.split("/").pop(), img: (f.img || {}).stringValue || "", t: (f.t || {}).stringValue || "", link: (f.link || {}).stringValue || "", ph: (f.ph || {}).stringValue || "", cta: (f.cta || {}).stringValue || "", ctak: (f.ctak || {}).stringValue || "", con: (f.con || {}).stringValue || "", c: +((f.c || {}).integerValue || 0)}; })
+    .filter(a => a.img).sort((a, b) => b.c - a.c);
+}
+async function syncAds() {
+  try { ADS = await fetchAds(); try { localStorage.setItem("bn_ads", JSON.stringify(ADS.slice(0, 10))); } catch (e) {} drawAds(); } catch (e) {}
+}
+function drawAds() {
+  const el = $("ads"); if (!el) return;
+  el.innerHTML = !ADS.length ? "" : `<section class="section ads"><h2 class="title">${TT[L].ads}</h2><div class="adrow">${ADS.map(a => {
+    const ct = a.con === "1" ? (L === "ki" && a.ctak ? a.ctak : a.cta) : "";
+    const im = `<figure><img src="${a.img}" alt="${esc(a.t)}">${ct ? `<span class="cta">${esc(ct)}</span>` : ""}${a.t ? `<figcaption>${esc(a.t)}</figcaption>` : ""}</figure>`;
+    const wl = a.ph ? wa(a.ph, M[L].ad(a.t)) : null;
+    return a.link && okLink(a.link) ? `<a href="${esc(a.link)}"${a.link[0] === "#" ? "" : ' target="_blank" rel="noopener"'}>${im}</a>` : wl ? `<a href="${wl}" target="_blank" rel="noopener">${im}</a>` : `<div>${im}</div>`;
+  }).join("")}</div></section>`;
+}
+
+/* --- Page admin (#admin) : connexion + ajout + suppression --- */
+const shrink = (file, M = 800, Q = .65) => new Promise((ok, ko) => { const r = new FileReader();
+  r.onload = () => { const im = new Image();
+    im.onload = () => { const k = Math.min(1, M / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL("image/jpeg", Q)); };
+    im.onerror = ko; im.src = r.result; };
+  r.onerror = ko; r.readAsDataURL(file); });
+const say = t => { const e = $("amsg"); if (e) e.textContent = t; };
+const authH = () => ({"Content-Type": "application/json", Authorization: "Bearer " + TOK});
+const expired = r => { if (r.status === 401 || r.status === 403) { TOK = null; admView(); setTimeout(() => say("Session expirée ou accès refusé. Reconnecte-toi."), 0); return true; } return false; };
+
+function adminP() { EDIT = null; app.innerHTML = `${backL("#", u("all"))}<article class="page"><h2>Admin</h2><div id="adm"></div><p class="desc" id="amsg"></p></article>`; admView(); }
+async function admView() {
+  const box = $("adm"); if (!box) return;
+  if (!TOK) {
+    box.innerHTML = `<div class="af"><input id="am" type="email" placeholder="E-mail" autocomplete="username"><input id="ap" type="password" placeholder="Mot de passe" autocomplete="current-password"><button class="btn" id="ago">Se connecter</button></div>`;
+    $("ago").onclick = login; return;
+  }
+  await syncAds(); await syncShops(); await syncCfg();
+  if (EDIT !== null) { box.innerHTML = shopForm(EDIT ? ONL.find(d => d.id === EDIT) : null); bindForm(); return; }
+  box.innerHTML = `<div class="af"><label>Affiche (image)<input id="af" type="file" accept="image/*"></label><input id="at" placeholder="Titre (facultatif)"><input id="al" placeholder="Lien (facultatif) : https://… ou #dorothee-shop"><input id="ap2" type="tel" placeholder="Numéro WhatsApp pour les inscriptions (facultatif) : +25779123456"><p class="desc"><small>Le numéro n’est jamais affiché sur l’affiche : un clic ouvre WhatsApp avec un message prêt. Il est ignoré si un lien est rempli. Sans lien ni numéro, l’affiche est juste une publicité.</small></p><div class="ac"><label><input id="acc" type="checkbox"> Afficher un message sous l’affiche</label><input type="text" id="act" value="${esc(CTA0.fr)}" aria-label="Message (français)"><input type="text" id="actk" value="${esc(CTA0.ki)}" aria-label="Message (kirundi)"></div><button class="btn" id="apub">Publier l’affiche</button></div>
+    <h3>Affiches en ligne (${ADS.length}/${MAX_ADS})</h3>${ADS.map(a => `<div class="al"><img src="${a.img}" alt=""><span>${esc(a.t || "(sans titre)")}<br><small>${a.link ? "🔗 lien" : a.ph ? "💬 WhatsApp : " + esc(a.ph) : "sans lien ni numéro"}</small></span><button class="btn fav" data-del="${a.id}">Supprimer</button><div class="ac"><label><input type="checkbox" data-ck="${a.id}"${a.con === "1" ? " checked" : ""}> Message sous l’affiche</label><input type="text" data-ct="${a.id}" value="${esc(a.cta || CTA0.fr)}" aria-label="Message (français)"><input type="text" data-ctk="${a.id}" value="${esc(a.ctak || CTA0.ki)}" aria-label="Message (kirundi)"><button class="btn fav" data-cs="${a.id}">Enregistrer le message</button></div></div>`).join("") || "<p class='desc'>Aucune affiche pour l’instant.</p>"}`;
+  box.insertAdjacentHTML("beforeend", contactAdmin() + pdfAdmin() + catsAdmin() + shopsAdmin());
+  $("apub").onclick = publish; bindList(); bindCfg(); bindPdf();
+  box.querySelectorAll("[data-del]").forEach(b => b.onclick = () => delAd(b.dataset.del));
+  box.querySelectorAll("[data-cs]").forEach(b => b.onclick = () => saveCta(b.dataset.cs));
+}
+async function login() {
+  say("");
+  try {
+    const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + FB.apiKey, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email: $("am").value.trim(), password: $("ap").value, returnSecureToken: true})});
+    const j = await r.json(); if (!r.ok) throw 0; TOK = j.idToken; admView();
+  } catch (e) { say("Connexion refusée. Vérifie l’e-mail, le mot de passe et ta connexion internet."); }
+}
+async function publish() {
+  const f = $("af").files[0];
+  if (!f) return say("Choisis d’abord une image.");
+  if (ADS.length >= MAX_ADS) return say("Maximum " + MAX_ADS + " affiches : supprime-en une d’abord.");
+  const ph = $("ap2").value.trim();
+  if (ph && ph.replace(/\D/g, "").length < 11) return say("Numéro WhatsApp incomplet. Exemple : +25779123456");
+  say("Envoi en cours…");
+  try {
+    const img = await shrink(f);
+    const body = {fields: {img: {stringValue: img}, t: {stringValue: $("at").value.trim()}, link: {stringValue: $("al").value.trim()}, ph: {stringValue: ph}, cta: {stringValue: $("act").value.trim()}, ctak: {stringValue: $("actk").value.trim()}, con: {stringValue: $("acc").checked ? "1" : ""}, c: {integerValue: String(Date.now())}}};
+    const r = await fetch(ADS_URL, {method: "POST", headers: authH(), body: JSON.stringify(body)});
+    if (expired(r)) return; if (!r.ok) throw 0;
+    await admView(); say("Affiche publiée ✔");
+  } catch (e) { say("Échec de l’envoi. Réessaie."); }
+}
+async function saveCta(id) {
+  const q = a => document.querySelector("[" + a + '="' + id + '"]');
+  say("Enregistrement…");
+  try {
+    const fields = {cta: {stringValue: q("data-ct").value.trim()}, ctak: {stringValue: q("data-ctk").value.trim()}, con: {stringValue: q("data-ck").checked ? "1" : ""}};
+    const r = await fetch(ADS_URL + "/" + id + "?updateMask.fieldPaths=cta&updateMask.fieldPaths=ctak&updateMask.fieldPaths=con", {method: "PATCH", headers: authH(), body: JSON.stringify({fields})});
+    if (expired(r)) return; if (!r.ok) throw 0;
+    await admView(); say("Message enregistré ✔");
+  } catch (e) { say("Échec de l’enregistrement. Réessaie."); }
+}
+async function delAd(id) {
+  if (!confirm("Supprimer cette affiche ?")) return;
+  try {
+    const r = await fetch(ADS_URL + "/" + id, {method: "DELETE", headers: authH()});
+    if (expired(r)) return; if (!r.ok) throw 0;
+    await admView(); say("Affiche supprimée ✔");
+  } catch (e) { say("Échec de la suppression. Réessaie."); }
+}
+/* Accès admin sans barre d'adresse : appuie 5 fois sur « BuruNet » dans le pied de page */
+(() => { let n = 0, t; const b = document.querySelector("footer .brand");
+  b.addEventListener("click", () => { n++; clearTimeout(t); t = setTimeout(() => n = 0, 2500); if (n >= 5) { n = 0; location.hash = "admin"; } }); })();
+
+/* --- Statistiques anonymes (Google Analytics), seulement après accord --- */
+function loadGA() {
+  if (window.__ga) return; window.__ga = 1;
+  const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + FB.measurementId; document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date()); gtag("config", FB.measurementId);
+}
+function consent() {
+  let c = null; try { c = localStorage.getItem("bn_cons"); } catch (e) {}
+  if (c === "1") loadGA(); if (c !== null) return;
+  const d = document.createElement("div"); d.className = "cons";
+  d.innerHTML = `<p>${TT[L].cons}</p><div><button class="btn" data-c="1">${TT[L].yes}</button><button class="btn line" data-c="0">${TT[L].no}</button></div>`;
+  d.onclick = e => { const b = e.target.closest("[data-c]"); if (!b) return; try { localStorage.setItem("bn_cons", b.dataset.c); } catch (x) {} if (b.dataset.c === "1") loadGA(); d.remove(); };
+  document.body.appendChild(d);
+}
+/* --- Boutiques en ligne : toutes modifiables depuis l'admin (le fichier ne sert que de secours au premier lancement) --- */
+const SH_URL = "https://firestore.googleapis.com/v1/projects/" + FB.projectId + "/databases/(default)/documents/shops";
+const DOC = "projects/" + FB.projectId + "/databases/(default)/documents/shops/";
+const SF = ["n","nk","tag","tagk","desc","descKi","phone","p","col","fv","st","stk","sw","swk","inf","i","lk","pv","cg"], SI = ["o","c"];
+let ONL = []; try { ONL = JSON.parse(localStorage.getItem("bn_shops") || "[]"); } catch (e) {}
+let IMGC = {}; try { IMGC = JSON.parse(localStorage.getItem("bn_shimg") || "{}"); } catch (e) {}
+const sigOf = l => JSON.stringify(l.map(o => [o.id, (IMGC[o.id] || {}).u]));
+let SIG = sigOf(ONL), MIG = false, EDIT = null;
+const SEED = SHOPS.slice(); SEED.forEach(s => s._s0 = s.subs ? s.subs.slice() : null);
+const J = s => { try { const a = JSON.parse(s); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+const pOf = d => d.p ? d.p.replace(/^w-/, "") : "";
+const byO = (a, b) => (a.o - b.o) || (a.c - b.c);
+const val = id => ($(id) || {}).value || "";
+const mk = d => { const o = {id: d.id, n: {fr: d.n, ki: d.nk || d.n}, phone: d.phone || "+257", img: (IMGC[d.id] || {}).img || "", col: /^#[0-9a-f]{6}$/i.test(d.col) ? d.col : "", fav: d.fv === "1", link: /^https?:\/\/\S+$/i.test(d.lk || "") ? d.lk : "", pv: d.pv || "", cg: d.cg || ""};
+  if (d.tag) o.tag = {fr: d.tag, ki: d.tagk || d.tag};
+  if (d.desc || d.descKi) o.desc = {fr: d.desc, ki: d.descKi || d.desc};
+  if (d.st) o.subsTitle = {fr: d.st, ki: d.stk || d.st};
+  if (d.sw) o.subsWord = {fr: d.sw, ki: d.swk || d.sw};
+  const inf = J(d.inf); if (inf.length) o.infos = inf.map(r => [{fr: r[0], ki: r[1] || r[0]}, {fr: r[2], ki: r[3] || r[2]}]);
+  return o; };
+
+function applyOnline() {
+  MIG = ONL.some(d => d.i === "1");
+  SHOPS.length = 0; Object.keys(byId).forEach(k => delete byId[k]);
+  if (!MIG) SEED.forEach(s => { if (s._s0) s.subs = s._s0.slice(); else delete s.subs; SHOPS.push(s); byId[s.id] = s; (s.subs || []).forEach(t => byId[t.id] = t); });
+  const subsL = [];
+  ONL.slice().sort(byO).forEach(d => { if (d.p) subsL.push(d); else { const s = mk(d); byId[s.id] = s; SHOPS.push(s); } });
+  subsL.forEach(d => { const par = byId[d.p] || byId[pOf(d)]; if (!par || par.parent) return;
+    const t = mk(d); t.parent = par; if (!d.phone) t.phone = par.phone; (par.subs = par.subs || []).push(t); byId[t.id] = t; });
+  FAV = FAV.filter(i => byId[i]);
+}
+async function fetchShops() {
+  const m = SF.concat(SI).map(k => "mask.fieldPaths=" + k).join("&");
+  let docs = [], tok = "";
+  do { const r = await fetch(SH_URL + "?pageSize=100&" + m + (tok ? "&pageToken=" + encodeURIComponent(tok) : "") + "&key=" + FB.apiKey);
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json(); docs = docs.concat(j.documents || []); tok = j.nextPageToken || ""; } while (tok);
+  const out = await Promise.all(docs.map(async d => {
+    const id = d.name.split("/").pop(), f = d.fields || {}; let c = IMGC[id];
+    if (!c || c.u !== d.updateTime) {
+      const r2 = await fetch(SH_URL + "/" + id + "?mask.fieldPaths=img&key=" + FB.apiKey), j2 = r2.ok ? await r2.json() : {};
+      c = IMGC[id] = {u: d.updateTime, img: ((j2.fields || {}).img || {}).stringValue || ""};
+    }
+    const o = {id}; SF.forEach(k => o[k] = (f[k] || {}).stringValue || ""); SI.forEach(k => o[k] = +((f[k] || {}).integerValue || 0)); return o;
+  }));
+  Object.keys(IMGC).forEach(k => { if (!out.some(o => o.id === k)) delete IMGC[k]; });
+  try { localStorage.setItem("bn_shimg", JSON.stringify(IMGC)); } catch (e) {}
+  return out;
+}
+async function syncShops() {
+  try {
+    const out = await fetchShops(), old = SIG;
+    ONL = out; SIG = sigOf(ONL);
+    try { localStorage.setItem("bn_shops", JSON.stringify(ONL)); } catch (e) {}
+    applyOnline(); if (old !== SIG && key() !== "admin") refresh();
+  } catch (e) {}
+}
+try { FAV = JSON.parse(localStorage.getItem("bn_fav") || "[]"); } catch (e) { FAV = []; }
+applyOnline();
+
+/* --- Admin boutiques : liste, import, ajout, modification, suppression, ordre --- */
+async function commit(writes) {
+  const r = await fetch("https://firestore.googleapis.com/v1/projects/" + FB.projectId + "/databases/(default)/documents:commit", {method: "POST", headers: authH(), body: JSON.stringify({writes})});
+  if (expired(r)) return false; if (!r.ok) throw new Error(r.status); return true;
+}
+function shopsAdmin() {
+  const row = (d, sub) => { const im = (IMGC[d.id] || {}).img, par = d.p ? (byId[d.p] || byId[pOf(d)]) : null;
+    return `<div class="al${sub ? " sb" : ""}">${im ? `<img src="${im}" alt="">` : ""}<span><b>${esc(d.n)}</b>${d.p && !sub ? `<br><small>dans : ${par ? esc(x(par.n)) : "?"}</small>` : ""}</span><button class="btn fav" data-up="${d.id}">↑</button><button class="btn fav" data-dn="${d.id}">↓</button><button class="btn fav" data-ed="${d.id}">Modifier</button><button class="btn fav" data-sdel="${d.id}">Supprimer</button></div>`; };
+  const tops = ONL.filter(d => !d.p).sort(byO), rest = ONL.filter(d => d.p && !tops.some(t => t.id === pOf(d))).sort(byO);
+  const list = tops.map(t => row(t) + ONL.filter(d => d.p && pOf(d) === t.id).sort(byO).map(d => row(d, true)).join("")).join("") + rest.map(d => row(d)).join("");
+  return `<h3 style="margin-top:44px">Boutiques</h3>
+    ${MIG ? "" : `<div class="al"><span>Tes boutiques sont encore écrites dans le fichier. Importe-les en ligne <b>une seule fois</b> pour pouvoir toutes les modifier ici.</span><button class="btn" id="simp">Importer mes boutiques</button></div>`}
+    <div class="row"><button class="btn" id="snew">+ Ajouter une boutique</button></div>
+    ${list || "<p class='desc'>Aucune boutique en ligne pour l’instant.</p>"}`;
+}
+function bindList() {
+  const on = (a, fn) => document.querySelectorAll("[" + a + "]").forEach(b => b.onclick = () => fn(b.getAttribute(a)));
+  on("data-sdel", delShop); on("data-up", id => moveShop(id, -1)); on("data-dn", id => moveShop(id, 1));
+  on("data-ed", id => { EDIT = id; admView(); });
+  if ($("snew")) $("snew").onclick = () => { EDIT = ""; admView(); };
+  if ($("simp")) $("simp").onclick = importSeed;
+}
+const infRow = (r = []) => `<div class="ir"><input placeholder="Titre (français)" value="${esc(r[0] || "")}"><input placeholder="Titre (kirundi)" value="${esc(r[1] || "")}"><textarea rows="2" placeholder="Texte (français)">${esc(r[2] || "")}</textarea><textarea rows="2" placeholder="Texte (kirundi)">${esc(r[3] || "")}</textarea><button type="button" class="btn fav" data-irx>Retirer</button></div>`;
+function shopForm(d) {
+  const e = d || {}, v = k => esc(e[k] || ""), im = (IMGC[e.id] || {}).img, kids = e.id && ONL.some(k => pOf(k) === e.id);
+  const opts = SHOPS.filter(s => s.id !== e.id).map(s => `<option value="${s.id}"${pOf(e) === s.id ? " selected" : ""}>${esc(x(s.n))}</option>`).join("");
+  return `<h3>${d ? "Modifier la boutique" : "Ajouter une boutique"}</h3><div class="af">
+    ${kids ? "" : `<label>Où l’ajouter ?<select id="fp"><option value="">Sur l’accueil (boutique principale)</option>${opts}</select></label>`}
+    <input id="fn" placeholder="Nom (français) *" value="${v("n")}"><input id="fnk" placeholder="Nom (kirundi, facultatif)" value="${v("nk")}">
+    <input id="ft" placeholder="Phrase d’accroche (français, facultatif)" value="${v("tag")}"><input id="ftk" placeholder="Phrase d’accroche (kirundi)" value="${v("tagk")}">
+    <textarea id="fd" rows="3" placeholder="Description (français)">${v("desc")}</textarea><textarea id="fdk" rows="3" placeholder="Description (kirundi, facultatif)">${v("descKi")}</textarea>
+    <input id="fw" placeholder="Numéro WhatsApp : +25779123456" value="${v("phone")}">
+    <input id="flk" placeholder="Lien (facultatif) : https://… s’ouvre directement au clic" value="${v("lk")}">
+    <label>Province (facultatif)<select id="fpv"><option value="">— Aucune —</option>${PROV.map(q => `<option value="${q.id}"${e.pv === q.id ? " selected" : ""}>${q.n}</option>`).join("")}</select></label>
+    <label>Catégorie sur l’accueil<select id="fcg"><option value="">— Par défaut (première catégorie) —</option>${CATS.map(q => `<option value="${esc(q.id)}"${e.cg === q.id ? " selected" : ""}>${esc(q.n)}</option>`).join("")}</select></label>
+    <label>Photo (laisse vide pour garder l’actuelle)<input id="fi" type="file" accept="image/*"></label>
+    ${im ? `<img class="pv" src="${im}" alt=""><label class="ck"><input id="fix" type="checkbox"> Supprimer la photo</label>` : ""}
+    <label class="ck"><input id="fcc" type="checkbox"${/^#/.test(e.col || "") ? " checked" : ""}> Couleur propre à cette boutique <input id="fc" type="color" value="${/^#[0-9a-f]{6}$/i.test(e.col || "") ? e.col : "#163A5F"}"></label>
+    <label class="ck"><input id="ffv" type="checkbox"${e.fv === "1" ? " checked" : ""}> Favoris dans les petites boutiques de celle-ci</label>
+    <details><summary>Titres de la liste des petites boutiques (facultatif)</summary><div class="af">
+      <input id="fst" placeholder="Titre (ex. Le catalogue)" value="${v("st")}"><input id="fstk" placeholder="Titre (kirundi)" value="${v("stk")}">
+      <input id="fsw" placeholder="Mot utilisé (ex. catégories)" value="${v("sw")}"><input id="fswk" placeholder="Mot (kirundi)" value="${v("swk")}"></div></details>
+    <h3>Informations (facultatif)</h3><div id="finf">${J(e.inf).map(infRow).join("")}</div>
+    <button type="button" class="btn fav" id="finfadd">+ Ajouter une information</button>
+    <button class="btn" id="fsave">Enregistrer</button><button class="btn fav" id="fcancel">Annuler</button></div>`;
+}
+function bindForm() {
+  $("fsave").onclick = saveShop; $("fcancel").onclick = () => { EDIT = null; admView(); };
+  $("finfadd").onclick = () => $("finf").insertAdjacentHTML("beforeend", infRow());
+  $("finf").onclick = e => { const b = e.target.closest("[data-irx]"); if (b) b.parentNode.remove(); };
+}
+async function saveShop() {
+  const n = val("fn").trim(); if (!n) return say("Écris le nom de la boutique.");
+  if (!EDIT && ONL.length >= 300) return say("Maximum 300 boutiques.");
+  let lk = val("flk").trim();
+  if (lk && /^[a-z][a-z0-9+.-]*:/i.test(lk) && !/^https?:\/\//i.test(lk)) return say("Ce lien ne marchera pas : il doit commencer par https:// (un chemin d’ordinateur comme file:/// ne fonctionne pas).");
+  if (lk && !/^https?:\/\//i.test(lk)) lk = "https://" + lk;
+  if (lk && !/^https?:\/\/\S+\.\S+$/i.test(lk)) return say("Le lien n’est pas valide. Exemple : https://www.facebook.com/ma-boutique");
+  say("Enregistrement…");
+  try {
+    const S = v => ({stringValue: v}), t = id => val(id).trim(), cur = ONL.find(d => d.id === EDIT) || {};
+    const inf = [...document.querySelectorAll("#finf .ir")].map(r => { const q = r.querySelectorAll("input,textarea"); return [q[0].value.trim(), q[1].value.trim(), q[2].value.trim(), q[3].value.trim()]; }).filter(r => r[0] || r[2]);
+    const p = $("fp") ? $("fp").value : (cur.p || "");
+    const f = {n: S(n), nk: S(t("fnk")), tag: S(t("ft")), tagk: S(t("ftk")), desc: S(t("fd")), descKi: S(t("fdk")), phone: S(t("fw")), p: S(p), col: S($("fcc").checked ? val("fc") : ""), fv: S($("ffv").checked ? "1" : ""), st: S(t("fst")), stk: S(t("fstk")), sw: S(t("fsw")), swk: S(t("fswk")), inf: S(JSON.stringify(inf)), lk: S(lk), pv: S(val("fpv")), cg: S(val("fcg"))};
+    const file = $("fi").files[0];
+    if (file) f.img = S(await shrink(file, 600, .6)); else if ($("fix") && $("fix").checked) f.img = S("");
+    if (EDIT) { if (!(await commit([{update: {name: DOC + EDIT, fields: f}, updateMask: {fieldPaths: Object.keys(f)}}]))) return; }
+    else {
+      f.o = {integerValue: String(Math.max(0, ...ONL.filter(d => pOf(d) === p).map(d => d.o)) + 10)}; f.c = {integerValue: String(Date.now())};
+      const r = await fetch(SH_URL, {method: "POST", headers: authH(), body: JSON.stringify({fields: f})}); if (expired(r)) return; if (!r.ok) throw 0;
+    }
+    EDIT = null; await admView(); say("Boutique enregistrée ✔");
+  } catch (e) { say("Échec de l’enregistrement. Réessaie."); }
+}
+async function delShop(id) {
+  const kids = ONL.filter(d => pOf(d) === id);
+  if (!confirm("Supprimer cette boutique" + (kids.length ? " et ses " + kids.length + " petite(s) boutique(s)" : "") + " ?")) return;
+  try { if (await commit([{id}].concat(kids).map(d => ({delete: DOC + d.id})))) { await admView(); say("Boutique supprimée ✔"); } }
+  catch (e) { say("Échec de la suppression. Réessaie."); }
+}
+async function moveShop(id, dir) {
+  const d = ONL.find(k => k.id === id), sib = ONL.filter(k => pOf(k) === pOf(d)).sort(byO), i = sib.findIndex(k => k.id === id), j = i + dir;
+  if (j < 0 || j >= sib.length) return;
+  [sib[i], sib[j]] = [sib[j], sib[i]];
+  const ch = sib.map((k, n) => [k, n * 10 + 10]).filter(([k, n]) => k.o !== n);
+  try { if (await commit(ch.map(([k, n]) => ({update: {name: DOC + k.id, fields: {o: {integerValue: String(n)}}}, updateMask: {fieldPaths: ["o"]}})))) await admView(); }
+  catch (e) { say("Échec du changement d’ordre. Réessaie."); }
+}
+async function importSeed() {
+  if (!confirm("Importer en ligne les boutiques écrites dans le fichier ?")) return;
+  say("Import en cours…");
+  const S = v => ({stringValue: v || ""}), I = v => ({integerValue: String(v)}), K = v => v == null ? "" : typeof v === "string" ? v : (v.ki || v.fr || ""), F = v => v == null ? "" : typeof v === "string" ? v : (v.fr || "");
+  const W = [], put = (s, par, idx) => W.push({update: {name: DOC + s.id, fields: {n: S(F(s.n)), nk: S(K(s.n)), tag: S(F(s.tag)), tagk: S(K(s.tag)), desc: S(F(s.desc)), descKi: S(K(s.desc)), phone: S(par && s.phone === par.phone ? "" : s.phone), p: S(par ? par.id : ""), col: S(""), fv: S(s.fav ? "1" : ""), lk: S(s.link || ""), st: S(F(s.subsTitle)), stk: S(K(s.subsTitle)), sw: S(F(s.subsWord)), swk: S(K(s.subsWord)), inf: S(JSON.stringify((s.infos || []).map(r => [F(r[0]), K(r[0]), F(r[1]), K(r[1])]))), img: S(""), i: S("1"), o: I(idx * 10 + 10), c: I(Date.now() + idx)}}});
+  SEED.forEach((s, i) => { put(s, null, i); (s._s0 || []).forEach((t, j) => put(t, s, j)); });
+  try { if (await commit(W)) { await admView(); say("Boutiques importées ✔"); } } catch (e) { say("Échec de l’import. Réessaie."); }
+}
+/* --- Contact (e-mail + WhatsApp) modifiable depuis l'admin --- */
+const CFG_URL = "https://firestore.googleapis.com/v1/projects/" + FB.projectId + "/databases/(default)/documents/config/main";
+const EMAIL0 = "yvesantonybarazingiza@gmail.com";
+let EM = EMAIL0;
+try { const c = JSON.parse(localStorage.getItem("bn_cfg") || "null"); if (c) { EM = c.email || ""; OWNER_PHONE = c.phone || ""; if (Array.isArray(c.cats)) CATS = c.cats; } } catch (e) {}
+const mailBtn = (cls, st, body) => !EM ? "" : `<a class="btn ${cls}"${st ? ` style="${st}"` : ""} href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EM)}&su=BuruNet&body=${encodeURIComponent(body || TT[L].mb)}" target="_blank" rel="noopener">${TT[L].mail}</a>`;
+async function syncCfg() {
+  try {
+    const r = await fetch(CFG_URL + "?mask.fieldPaths=email&mask.fieldPaths=phone&mask.fieldPaths=cats&mask.fieldPaths=pdfv&key=" + FB.apiKey); let em = EMAIL0, ph = OWNER_PHONE0, cats = CAT0, pv = "";
+    if (r.ok) { const f = (await r.json()).fields || {}; if (f.email) em = f.email.stringValue || ""; if (f.phone) ph = f.phone.stringValue || ""; if (f.pdfv) pv = f.pdfv.stringValue || ""; if (f.cats) { try { const a = JSON.parse(f.cats.stringValue || "null"); if (Array.isArray(a)) cats = a; } catch (e) {} } }
+    else if (r.status !== 404) throw new Error(r.status);
+    const changed = em !== EM || ph !== OWNER_PHONE || JSON.stringify(cats) !== JSON.stringify(CATS); EM = em; OWNER_PHONE = ph; CATS = cats;
+    saveLocalCfg();
+    if (changed && key() !== "admin") refresh();
+    await pdfSync(pv);
+  } catch (e) {}
+}
+function saveLocalCfg() { try { localStorage.setItem("bn_cfg", JSON.stringify({email: EM, phone: OWNER_PHONE, cats: CATS})); } catch (e) {} }
+let CED = [];
+const readCED = () => { document.querySelectorAll("[data-cn]").forEach(i => CED[+i.dataset.cn].n = i.value); document.querySelectorAll("[data-ckk]").forEach(i => CED[+i.dataset.ckk].nk = i.value); };
+function catsAdmin() { return `<h3 style="margin-top:44px">Catégories de l’accueil</h3><div class="af" id="catbox"></div>`; }
+function catRows() {
+  $("catbox").innerHTML = CED.map((c, i) => `<div class="al"><span style="display:grid;gap:8px;flex:1 1 100%"><input type="text" data-cn="${i}" value="${esc(c.n)}" placeholder="Nom (français)"><input type="text" data-ckk="${i}" value="${esc(c.nk || "")}" placeholder="Nom en kirundi (facultatif)"></span><button class="btn fav" data-cu="${i}" aria-label="Monter">↑</button><button class="btn fav" data-cd="${i}" aria-label="Descendre">↓</button><button class="btn fav" data-cx="${i}">Supprimer</button></div>`).join("") + `<button class="btn fav" id="cadd">+ Ajouter une catégorie</button><p class="desc"><small>Les catégories s’affichent dans cet ordre sous la barre de recherche. Une catégorie sans boutique n’apparaît pas. Les boutiques sans catégorie vont dans la première. Choisis la catégorie de chaque boutique dans « Modifier ».</small></p><button class="btn" id="cats">Enregistrer les catégories</button>`;
+  $("cadd").onclick = () => { readCED(); CED.push({id: "c" + Date.now().toString(36), n: "", nk: ""}); catRows(); };
+  $("cats").onclick = saveCats;
+  document.querySelectorAll("[data-cu],[data-cd]").forEach(b => b.onclick = () => { readCED(); const i = +(b.dataset.cu ?? b.dataset.cd), j = b.dataset.cu !== undefined ? i - 1 : i + 1; if (j < 0 || j >= CED.length) return; [CED[i], CED[j]] = [CED[j], CED[i]]; catRows(); });
+  document.querySelectorAll("[data-cx]").forEach(b => b.onclick = () => { if (!confirm("Supprimer cette catégorie ? Ses boutiques passeront dans la première catégorie.")) return; readCED(); CED.splice(+b.dataset.cx, 1); catRows(); });
+}
+async function saveCats() {
+  readCED();
+  if (CED.some(c => !c.n.trim())) return say("Chaque catégorie a besoin d’un nom.");
+  const arr = CED.map(c => ({id: c.id, n: c.n.trim(), nk: (c.nk || "").trim()}));
+  say("Enregistrement…");
+  try {
+    const r = await fetch(CFG_URL + "?updateMask.fieldPaths=cats", {method: "PATCH", headers: authH(), body: JSON.stringify({fields: {cats: {stringValue: JSON.stringify(arr)}}})});
+    if (expired(r)) return; if (!r.ok) throw 0;
+    CATS = arr; saveLocalCfg(); say("Catégories enregistrées ✔");
+  } catch (e) { say("Échec de l’enregistrement. Réessaie."); }
+}
+function contactAdmin() {
+  return `<h3 style="margin-top:44px">Contact affiché dans l’application</h3><div class="af">
+    <input id="cm" type="email" placeholder="E-mail de contact" value="${esc(EM)}">
+    <input id="cp" placeholder="Numéro WhatsApp : +33781919679" value="${esc(OWNER_PHONE)}">
+    <p class="desc"><small>Pour supprimer l’e-mail ou le numéro, vide le champ puis enregistre : il disparaît de l’application.</small></p>
+    <button class="btn" id="csave">Enregistrer le contact</button></div>`;
+}
+function bindCfg() { $("csave").onclick = saveCfg; CED = CATS.map(c => ({...c})); catRows(); }
+async function saveCfg() {
+  const em = val("cm").trim(), ph = val("cp").trim();
+  if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return say("Adresse e-mail non valide.");
+  if (ph && ph.replace(/\D/g, "").length < 11) return say("Numéro trop court : écris-le en entier avec l’indicatif, par exemple +25779123456.");
+  say("Enregistrement…");
+  try {
+    const r = await fetch(CFG_URL + "?updateMask.fieldPaths=email&updateMask.fieldPaths=phone", {method: "PATCH", headers: authH(), body: JSON.stringify({fields: {email: {stringValue: em}, phone: {stringValue: ph}}})});
+    if (expired(r)) return; if (!r.ok) throw 0;
+    EM = em; OWNER_PHONE = ph; saveLocalCfg();
+    say("Contact enregistré ✔");
+  } catch (e) { say("Échec de l’enregistrement. Réessaie."); }
+}
+/* --- Bouton « Notre projet » : PDF modifiable depuis l'admin, gardé sur l'appareil pour le hors ligne --- */
+const PT = {fr:{b:"Notre projet", o:"Ouvrir", c:"Fermer"}, ki:{b:"Umushinga wacu", o:"Fungura", c:"Funga"}};
+let PDFV = "", PDFN = "", PDFD = "", PDFU = "";
+try { const c = JSON.parse(localStorage.getItem("bn_pdf") || "null"); if (c && c.d) { PDFV = c.v || ""; PDFN = c.n || ""; PDFD = c.d; } } catch (e) {}
+function pdfStore() { try { if (PDFD) localStorage.setItem("bn_pdf", JSON.stringify({v: PDFV, n: PDFN, d: PDFD})); else localStorage.removeItem("bn_pdf"); } catch (e) {} }
+function pdfUI() {
+  const b = $("pdfb"); if (!b) return;
+  b.textContent = "📄 " + PT[L].b;
+  b.hidden = !PDFD || key() === "admin";
+}
+async function pdfSync(pv) {
+  if (!pv) { if (PDFD) { PDFV = PDFN = PDFD = ""; pdfStore(); } pdfUI(); return; }
+  if (pv !== PDFV || !PDFD) {
+    const r = await fetch(CFG_URL + "?mask.fieldPaths=pdf&key=" + FB.apiKey);
+    if (!r.ok) throw new Error(r.status);
+    const d = (((await r.json()).fields || {}).pdf || {}).stringValue || "";
+    if (!d) return;
+    PDFD = d;
+  }
+  PDFV = pv; pdfStore(); pdfUI();
+}
+function pdfOpen() {
+  if (!PDFD) return;
+  try {
+    const raw = atob(PDFD), a = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i);
+    if (PDFU) URL.revokeObjectURL(PDFU);
+    PDFU = URL.createObjectURL(new Blob([a], {type: "application/pdf"}));
+  } catch (e) { return; }
+  $("pdfm").innerHTML = `<div class="pdfbar"><b>BuruNet</b><span><a class="btn" href="${PDFU}" target="_blank" rel="noopener">${PT[L].o}</a><button class="btn fav" id="pdfx" type="button">${PT[L].c}</button></span></div><iframe class="pdff" src="${PDFU}" title="PDF"></iframe>`;
+  $("pdfm").hidden = false; document.body.style.overflow = "hidden";
+}
+function pdfClose() { $("pdfm").hidden = true; $("pdfm").innerHTML = ""; document.body.style.overflow = ""; }
+$("pdfb").addEventListener("click", pdfOpen);
+$("pdfm").addEventListener("click", e => { if (e.target.closest("#pdfx")) pdfClose(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("pdfm").hidden) pdfClose(); });
+function pdfAdmin() {
+  const ok = !!PDFD;
+  return `<h3 style="margin-top:44px">PDF du projet</h3><div class="af"><p class="desc">${ok ? "PDF en ligne : <b>" + esc(PDFN || "document.pdf") + "</b> (" + Math.round(PDFD.length * 3 / 4 / 1024) + " Ko). Le bouton « Notre projet » est affiché dans l’application." : "Aucun PDF pour l’instant : le bouton « Notre projet » n’est pas affiché."}</p><label>${ok ? "Nouveau PDF" : "Choisir le PDF"} (500 Ko maximum)<input id="pdff" type="file" accept="application/pdf"></label><button class="btn" id="pdfsave">${ok ? "Remplacer le PDF" : "Publier le PDF"}</button>${ok ? `<button class="btn fav" id="pdfdel">Supprimer le PDF</button>` : ""}</div>`;
+}
+function bindPdf() { $("pdfsave").onclick = pdfSave; if ($("pdfdel")) $("pdfdel").onclick = pdfDel; }
+const PDF_MASK = "?updateMask.fieldPaths=pdf&updateMask.fieldPaths=pdfn&updateMask.fieldPaths=pdfv";
+async function pdfSave() {
+  const f = $("pdff").files[0];
+  if (!f) return say("Choisis d’abord un fichier PDF.");
+  if (f.type !== "application/pdf" && !/\.pdf$/i.test(f.name)) return say("Ce fichier n’est pas un PDF.");
+  if (f.size > 500000) return say("PDF trop lourd (" + Math.round(f.size / 1024) + " Ko). Maximum 500 Ko : compresse-le d’abord.");
+  say("Envoi en cours…");
+  try {
+    const d = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = ko; r.readAsDataURL(f); });
+    if (!d) throw 0;
+    const v = String(Date.now());
+    const r = await fetch(CFG_URL + PDF_MASK, {method: "PATCH", headers: authH(), body: JSON.stringify({fields: {pdf: {stringValue: d}, pdfn: {stringValue: f.name}, pdfv: {stringValue: v}}})});
+    if (expired(r)) return; if (!r.ok) throw 0;
+    PDFD = d; PDFN = f.name; PDFV = v; pdfStore();
+    await admView(); say("PDF publié ✔");
+  } catch (e) { say("Échec de l’envoi. Réessaie."); }
+}
+async function pdfDel() {
+  if (!confirm("Supprimer le PDF ? Le bouton « Notre projet » disparaîtra de l’application.")) return;
+  say("Suppression…");
+  try {
+    const r = await fetch(CFG_URL + PDF_MASK, {method: "PATCH", headers: authH(), body: JSON.stringify({fields: {pdf: {stringValue: ""}, pdfn: {stringValue: ""}, pdfv: {stringValue: ""}}})});
+    if (expired(r)) return; if (!r.ok) throw 0;
+    PDFV = PDFN = PDFD = ""; pdfStore();
+    await admView(); say("PDF supprimé ✔");
+  } catch (e) { say("Échec de la suppression. Réessaie."); }
+}
+syncAds(); syncShops(); syncCfg(); consent();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncAds(); syncShops(); syncCfg(); } });
+
+render();
+if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+</script>
+</body>
+</html>
